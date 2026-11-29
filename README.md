@@ -92,7 +92,7 @@ qubit, then measure. There the parity ⟨X⊗n⟩ is 1 for a real GHZ state and 
 ```
 .
 ├── ghz_experiments.py        # all experiments: circuits, noise models, simulation, metrics, plots, tables
-├── make_report_docx.py       # fills the course Word template with the results -> report/*.docx
+├── make_report_docx.py       # generated the first draft of the report (do not re-run on the final report)
 ├── tools/
 │   └── finalize_report.ps1   # Word automation: builds the table of contents and exports the PDF
 ├── requirements.txt
@@ -108,9 +108,8 @@ qubit, then measure. There the parity ⟨X⊗n⟩ is 1 for a real GHZ state and 
 │   ├── histograms/           # one histogram per experiment (E01–E16)
 │   └── fig1 … fig10          # summary plots
 ├── report/
-│   ├── Group12_Quantum_Report.docx
-│   └── Group12_Quantum_Report.pdf
-├── templates/                # course report template and cover page
+│   ├── Group12_Quantum_Report.docx   # final report
+│   └── Group12_Quantum_Report.pdf    # PDF export of the final report
 ├── assets/                   # institute logo used in the report header
 └── REPORT_OUTLINE.md         # rubric-mapped outline used while writing the report
 ```
@@ -245,18 +244,15 @@ Full tables: [`results/summary.md`](results/summary.md).
 The log-depth circuit is shallower but has identical fidelity, because both circuits use n−1 CNOTs and the
 noise model charges errors per gate, not per unit time.
 
-## 11. Building the report
+## 11. The report
 
-The Word report is generated, not hand-edited, so its tables always match `results/`.
+The final report is [`report/Group12_Quantum_Report.docx`](report/Group12_Quantum_Report.docx), with its PDF
+export alongside it. The first draft was generated from the results by `make_report_docx.py`. After that the
+report was edited by hand, so it is now the single source of truth.
 
-```bash
-python make_report_docx.py                                         # -> report/Group12_Quantum_Report.docx
-powershell -ExecutionPolicy Bypass -File tools/finalize_report.ps1 # TOC + PDF (Windows + MS Word)
-```
-
-`make_report_docx.py` fills `templates/Group12_Report_Template.docx`, prepends the cover page from
-`templates/cover_page.docx`, adds the institute logo to every page header, and applies the required fonts
-(Times New Roman Bold: 16 pt main headings, 14 pt subheadings, 12 pt content).
+Do **not** re-run `make_report_docx.py` on it. The script rebuilds the document from scratch, which overwrites
+the manual edits. It also needs the course Word template and cover page placed in a `templates/` folder;
+those files are not kept in this repository.
 
 ## 12. Reproducibility
 
